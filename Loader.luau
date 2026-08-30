@@ -26,10 +26,10 @@ local Loader = {}
 local HttpService = game:GetService("HttpService")
 
 -- metadata
-local REPOSITORY = "t16742/Geral"
+local REPOSITORY = "visconde-pinto/geral"
 local BRANCH = "main"
-local PROJECT_PATH = ""
-local LOCAL_ROOTS = { "Geral", "geral" }
+local PROJECT_PATH = "Eminence%20Hub/"
+local LOCAL_ROOTS = { "geral", "eminence hub", "Eminence Hub" }
 local BASE_URL = "https://raw.githubusercontent.com/" .. REPOSITORY .. "/"
 local MODULE_ORDER = {
     "config",
@@ -62,13 +62,11 @@ local function getRequestFunction()
         synApi and synApi.request,
         fluxusApi and fluxusApi.request,
     }
-
     for _, candidate in ipairs(candidates) do
         if type(candidate) == "function" then
             return candidate
         end
     end
-
     return nil
 end
 
@@ -197,7 +195,6 @@ local function findLocalModule(name)
                     end
                 else
                     local folderOk, folderExists = pcall(isfolder, entry)
-
                     if folderOk and folderExists then
                         walk(entry, depth + 1)
                     end
